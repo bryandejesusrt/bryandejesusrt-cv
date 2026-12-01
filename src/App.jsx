@@ -1,18 +1,72 @@
 import "./App.css";
+import { cv } from "./data/cv";
+
+const sectionIconClass = "w-4 h-6 text-gray-800 shrink-0";
+
+const UserIcon = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={sectionIconClass}
+    aria-hidden="true"
+  >
+    <path
+      fillRule="evenodd"
+      d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
+      clipRule="evenodd"
+    />
+  </svg>
+);
+
+const BriefcaseIcon = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={sectionIconClass}
+    aria-hidden="true"
+  >
+    <path
+      fillRule="evenodd"
+      d="M7.5 5.25a3 3 0 0 1 3-3h3a3 3 0 0 1 3 3v.205c.933.085 1.857.197 2.774.334 1.454.218 2.476 1.483 2.476 2.917v3.033c0 1.211-.734 2.352-1.936 2.752A24.726 24.726 0 0 1 12 15.75c-2.73 0-5.357-.442-7.814-1.259-1.202-.4-1.936-1.541-1.936-2.752V8.706c0-1.434 1.022-2.7 2.476-2.917A48.814 48.814 0 0 1 7.5 5.455V5.25Zm7.5 0v.09a49.488 49.488 0 0 0-6 0v-.09a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5Zm-3 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"
+      clipRule="evenodd"
+    />
+    <path d="M3 18.4v-2.796a4.3 4.3 0 0 0 .713.31A26.226 26.226 0 0 0 12 17.25c2.892 0 5.68-.468 8.287-1.335.252-.084.49-.189.713-.311V18.4c0 1.452-1.047 2.728-2.523 2.923-2.12.282-4.282.427-6.477.427a49.19 49.19 0 0 1-6.477-.427C4.047 21.128 3 19.852 3 18.4Z" />
+  </svg>
+);
+
+const FolderIcon = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={sectionIconClass}
+    aria-hidden="true"
+  >
+    <path d="M19.5 21a3 3 0 0 0 3-3v-4.5a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3V18a3 3 0 0 0 3 3h15ZM1.5 10.146V6a3 3 0 0 1 3-3h5.379a2.25 2.25 0 0 1 1.59.659l2.122 2.121c.14.141.331.22.53.22H19.5a3 3 0 0 1 3 3v1.146A4.483 4.483 0 0 0 19.5 9h-15a4.483 4.483 0 0 0-3 1.146Z" />
+  </svg>
+);
+
+const sidebarTitleClass = "text-md font-semibold pb-2 text-gray-800";
+const sidebarTextClass = "text-sm leading-6 text-gray-700";
 
 function App() {
+  const { contact } = cv;
+  const visibleLinks = cv.links.filter((link) => link.url);
+
   return (
     <>
-      <div className="max-w-4xl shadow-container-shadow rounded-md pb-16 my-12 bg-white mx-auto max-md:h-full max-sm:min-w-60">
-        <div className="container grid grid-flow-row mx-auto pt-12 px-14 relative">
-          <h1 className="font-sans font-medium text-4xl leading-10 text-black-text">
-            Bryan De Jesùs Rosa <span className="md:block">Tavarez</span>
+      <div className="max-w-4xl shadow-container-shadow rounded-md pb-16 my-12 bg-white mx-auto max-md:h-full max-sm:min-w-60 print:shadow-none print:my-0 print:pb-0">
+        <div className="container grid grid-flow-row mx-auto pt-12 px-6 sm:px-14 relative">
+          <h1 className="font-sans font-medium text-4xl leading-10 text-black-text pr-28 sm:pr-0">
+            {cv.name.first} <span className="md:block">{cv.name.last}</span>
           </h1>
           <p className="mt-1 text-sm font-normal text-neutral-800">
-            Sofware Developer, Frontend, Mobile
+            {cv.headline}
           </p>
 
-          <div className="absolute top-10 right-12 mt-4 mr-4 flex flex-row gap-5 items-end">
+          <div className="absolute top-10 right-4 sm:right-12 mt-4 mr-4 flex flex-row gap-5 items-end print:hidden">
             <svg
               className="p-1 cursor-pointer text-gray-400"
               width="25"
@@ -45,144 +99,168 @@ function App() {
                 d="M12.5 5a.625.625 0 0 1-.625-.625 1.252 1.252 0 0 0-1.25-1.25.625.625 0 1 1 0-1.25 1.252 1.252 0 0 0 1.25-1.25.625.625 0 1 1 1.25 0c.001.69.56 1.249 1.25 1.25a.625.625 0 1 1 0 1.25c-.69.001-1.249.56-1.25 1.25A.625.625 0 0 1 12.5 5Z"
               ></path>
             </svg>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={1.5}
-              stroke="currentColor"
-              className="p-1 cursor-pointer text-gray-400"
-              width="27"
-              height="27"
+            <button
+              type="button"
+              onClick={() => window.print()}
+              title="Descargar CV en PDF"
+              aria-label="Descargar CV en PDF"
+              className="text-gray-400 hover:text-gray-600"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
-              />
-            </svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.5}
+                stroke="currentColor"
+                className="p-1"
+                width="27"
+                height="27"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
+                />
+              </svg>
+            </button>
           </div>
         </div>
 
-        <div className="flex justify-center">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 w-full mt-10 mr-14 ml-14 max-w-md md:max-w-screen-md lg:max-w-screen-lg xl:max-w-screen-xl">
-            <div className="col-span-2 md:col-span-2 w-full md:w-auto">
-              {/* icon culumn */}
-              <div className="grid grid-cols-1">
-                <div className="col-span-1">
-                  <div className="flex">
-                    <div className="mt-1">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="w-4 h-6 text-gray-800"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 mt-10 px-6 sm:px-14">
+          <main className="md:col-span-2 space-y-8">
+            {/* Perfil profesional */}
+            <section className="flex">
+              <div className="mt-1">{UserIcon}</div>
+              <div className="ml-2">
+                <h3 className="text-xl font-bold text-gray-800">
+                  Perfil profesional
+                </h3>
+                <p className="text-md text-left mt-2 text-gray-700 font-normal">
+                  {cv.summary}
+                </p>
+              </div>
+            </section>
+
+            {/* Áreas de experiencia */}
+            <section className="flex">
+              <div className="mt-1">{BriefcaseIcon}</div>
+              <div className="ml-2 w-full">
+                <h3 className="text-xl font-bold text-gray-800">
+                  Áreas de experiencia
+                </h3>
+                <div className="mt-2 space-y-4">
+                  {cv.experienceAreas.map((area) => (
+                    <div key={area.title}>
+                      <h4 className="text-md font-semibold text-gray-800">
+                        {area.title}
+                      </h4>
+                      <ul className="mt-1 list-disc pl-5 space-y-1 text-sm text-gray-700">
+                        {area.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
                     </div>
-                    <div className="ml-2">
-                      <h3 className="text-xl font-bold text-gray-800">
-                        Perfil profesional
-                      </h3>
-                      <p className="text-md text-left mt-2 text-gray-700 font-normal">
-                        Desarrollador de software especializado en diseño de
-                        interfaces para aplicaciones web y móviles, con
-                        experiencia en tecnologías backend y bases de datos.
-                        Proactivo, organizado y orientado al cambio. Apasionado
-                        por aprender y aplicar habilidades técnicas,
-                        comprometido con el éxito del equipo.
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Proyectos */}
+            <section className="flex">
+              <div className="mt-1">{FolderIcon}</div>
+              <div className="ml-2 w-full">
+                <h3 className="text-xl font-bold text-gray-800">Proyectos</h3>
+                <div className="mt-2 space-y-5">
+                  {cv.projects.map((project) => (
+                    <article key={project.name} className="break-inside-avoid">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <h4 className="text-md font-semibold text-gray-800">
+                          {project.name}
+                        </h4>
+                        <span className="rounded-full bg-neutral-10 px-2 py-0.5 text-xs text-gray-600">
+                          {project.status}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm text-gray-700">
+                        {project.description}
                       </p>
-                    </div>
+                      <ul className="mt-2 flex flex-wrap gap-1.5">
+                        {project.stack.map((tech) => (
+                          <li
+                            key={tech}
+                            className="rounded border border-gray-200 px-1.5 py-0.5 text-xs text-gray-600"
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </main>
+
+          <aside className="md:col-span-1 pt-1 md:pl-8 space-y-6">
+            <div>
+              <h2 className={sidebarTitleClass}>Datos Personales</h2>
+              <a href={contact.mapsUrl} target="_blank" rel="noreferrer">
+                {contact.location.map((line) => (
+                  <p key={line} className={sidebarTextClass}>
+                    {line}
+                  </p>
+                ))}
+              </a>
+              <p className={sidebarTextClass}>
+                <a href={contact.phone.href}>{contact.phone.label}</a>
+              </p>
+              <p className="text-sm leading-6 text-sky-600 print:text-xs">
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </p>
+            </div>
+
+            <div>
+              <h2 className={sidebarTitleClass}>Competencias</h2>
+              <div className="space-y-2">
+                {cv.skills.map((skill) => (
+                  <div key={skill.group}>
+                    <p className="text-sm font-medium text-gray-800">
+                      {skill.group}
+                    </p>
+                    <p className={sidebarTextClass}>{skill.items.join(", ")}</p>
                   </div>
-                </div>
+                ))}
               </div>
             </div>
-            <div className="col-span-1 md:col-span-1 pt-1  pl-8 w-full">
-              {/* Datos personales */}
 
-              <div className="gid grid-flow-row grid-rows-1 ">
-                <div className="row-span-1">
-                  <h2 className="text-md font-semibold pb-2 text-gray-800">
-                    Datos Personales
-                  </h2>
-                  <a
-                    href="https://www.google.com/maps/@18.7794617,-70.1752168,8.83z?entry=ttu"
-                    target="blank"
-                  >
-                    <p className="text-sm leading-6 text-gray-700">
-                      Distrito nacional, Santo Domingo.
-                    </p>
-                    <p className="text-sm leading-6 text-gray-700 ">
-                      Republica Dominicana. &#127465;&#127476;
-                    </p>
-                  </a>
-                  <p className="text-sm leading-6 text-gray-700">
-                    <a href="tel:+18298895669" target="blank">
-                      809-555-5555
-                    </a>
-                  </p>
-                  <p className="text-sm leading-6 text-sky-600">
-                    <a href="mailto:bryandejesus@gmail.com" target="blank">
-                      bryandejesusrt@gmail.com
-                    </a>
-                  </p>
-                </div>
-                <div className="row-span-1">
-                  <h2 className="text-md font-semibold pb-2 text-gray-800">
-                    Competencias
-                  </h2>
-                  <p className="text-sm leading-6 text-gray-700">
-                    Javascript : React JS, Tailwind
-                  </p>
-                  <p className="text-sm leading-6 text-gray-700">
-                    Php : Laravel 8
-                  </p>
-                  <p className="text-sm leading-6 text-gray-700">
-                    C# .NET Framework
-                  </p>
-
-                  <p className="text-sm leading-6 text-gray-700">
-                    SQL Server, Oracle, MySQL
-                  </p>
-                  <p className="text-sm leading-6 text-gray-700">Flutter</p>
-                  <p className="text-sm leading-6 text-gray-700">Python</p>
-                </div>
-                <div className="row-span-1">
-                  <h2 className="text-md font-semibold pb-2 text-gray-800">
-                    Idiomas
-                  </h2>
-                  <p className="text-sm leading-6 text-gray-700">
-                    Español : Nativo
-                  </p>
-                  <p className="text-sm leading-6 text-gray-700">
-                    Ingles : Intermedio A2
-                  </p>
-                </div>
-                <div className="row-span-1">
-                  <h2 className="text-md font-semibold pb-2 text-gray-800">
-                    Links
-                  </h2>
-                  <a href="">LinkedIn</a>
-
-                  <a href="">GitHub</a>
-                </div>
-                <div className="row-span-1">
-                  <h2 className="text-md font-semibold pb-2 text-gray-800">
-                    Hobbies
-                  </h2>
-                  <p className="text-sm leading-6 text-gray-700">
-                    Leer, Auto educación, Ciclismo, Escuchar música, Turismo
-                    interno, Basketball.
-                  </p>
-                </div>
-              </div>
+            <div>
+              <h2 className={sidebarTitleClass}>Idiomas</h2>
+              {cv.languages.map((language) => (
+                <p key={language.name} className={sidebarTextClass}>
+                  {language.name} : {language.level}
+                </p>
+              ))}
             </div>
-          </div>
+
+            {visibleLinks.length > 0 && (
+              <div>
+                <h2 className={sidebarTitleClass}>Links</h2>
+                {visibleLinks.map((link) => (
+                  <p key={link.label} className="text-sm leading-6 text-sky-600">
+                    <a href={link.url} target="_blank" rel="noreferrer">
+                      {link.label}
+                    </a>
+                  </p>
+                ))}
+              </div>
+            )}
+
+            <div>
+              <h2 className={sidebarTitleClass}>Hobbies</h2>
+              <p className={sidebarTextClass}>{cv.hobbies}</p>
+            </div>
+          </aside>
         </div>
       </div>
     </>
