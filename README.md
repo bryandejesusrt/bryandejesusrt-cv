@@ -4,7 +4,7 @@
 
 **Desarrollador Full Stack** · Automatización con IA, sistemas empresariales e infraestructura
 
-[![Ver en vivo](https://img.shields.io/badge/Ver_en_vivo-bryandejesusrt--cv.vercel.app-000?logo=vercel&logoColor=white)](https://bryandejesusrt-cv.vercel.app/)
+[![Ver en vivo](https://img.shields.io/badge/Ver_en_vivo-resume.bryandejesus.dev-000?logo=vercel&logoColor=white)](https://resume.bryandejesus.dev/)
 ![React](https://img.shields.io/badge/React_18-20232A?logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite_5-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
@@ -12,7 +12,7 @@
 </div>
 
 <p align="center">
-  <a href="https://bryandejesusrt-cv.vercel.app/">
+  <a href="https://resume.bryandejesus.dev/">
     <img alt="CV de Bryan De Jesús Rosa Tavarez" src="docs/screenshots/cv-hero.png" width="100%">
   </a>
 </p>
@@ -123,4 +123,5 @@ Las imágenes nuevas van en `public/img/` en formato WebP.
 ## Despliegue
 
 El sitio está publicado en Vercel (build `npm run build`, salida `dist/`):
-<https://bryandejesusrt-cv.vercel.app/>
+<https://resume.bryandejesus.dev/> (también disponible en
+<https://bryandejesusrt-cv.vercel.app/>)
