@@ -32,9 +32,9 @@ export const cv = {
 
   experience: [
     {
-      period: "2025 – Hoy", // ~1 año y 8 meses a dic. 2026. CONFIRMAR cargo exacto
+      period: "2025 – Hoy", // ~1 año y 8 meses a dic. 2026
       company: "Prodal S.A.",
-      role: "Analista de Sistemas · Desarrollo de Software",
+      role: "Analista de Sistemas (Encargado IT)",
       place: "Santo Domingo",
       text: "Análisis de sistemas y estructura de TI de la empresa: gestión de recursos y del equipo, infraestructura de red y seguridad con Fortinet y MikroTik, Wi-Fi empresarial, fibra óptica, telefonía Unify (equipos y gateway), Windows Server y administración de servidores, impresoras, verificación de equipos e instalación de control de acceso. Desarrollo de software y automatización de procesos: SIGMA (asistencia con relojes ZKTeco en tres localidades, aprobación en dos niveles y exportación a nómina) y Angelito, app en producción para el equipo administrativo. Documentación y mejora de procesos.",
       tags: [
@@ -51,7 +51,7 @@ export const cv = {
     },
     {
       period: "Ene – Dic 2026",
-      company: "Flash Integration", // CONFIRMAR nombre exacto de la empresa
+      company: "Flash Integration",
       role: "Desarrollador · Automatización e IA",
       place: "Clientes en EE. UU.",
       text: "Implementación de automatizaciones para empresas de Estados Unidos: agentes de voz con Vapi, flujos con n8n, agentes con OpenClaw, visión por computadora en Python y aplicaciones en React.",
