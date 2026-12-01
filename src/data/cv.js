@@ -1,132 +1,464 @@
 // Contenido del CV. Para actualizar información, editar este archivo;
 // App.jsx solo se encarga de la presentación.
+//
+// Fuentes: CV en PDF anterior, portfolio-v1 (src/data.js) y los repositorios
+// de cada proyecto. Lo marcado con CONFIRMAR es una inferencia.
 
 export const cv = {
   name: { first: "Bryan De Jesús Rosa", last: "Tavarez" },
   headline:
-    "Desarrollador de Software Full-Stack · Infraestructura y Automatización",
+    "Desarrollador Full Stack · Sistemas empresariales, integraciones y automatización",
 
   summary:
-    "Desarrollador de software full-stack con experiencia práctica en aplicaciones web, APIs, automatización de procesos, integración de servicios y administración de servidores e infraestructura. Combina el desarrollo de productos con responsabilidades de TI: desde el levantamiento de necesidades y el diseño de la solución hasta la implementación, el despliegue y el mantenimiento. Enfocado en sistemas empresariales y productos SaaS que resuelvan problemas operativos reales, reduzcan tareas manuales y escalen de forma progresiva, incorporando inteligencia artificial donde aporta valor.",
+    "Desarrollador Full Stack desde 2019. Construyo sistemas de gestión, integraciones con hardware, asistentes conversacionales y automatizaciones que mueven negocios reales: desde el levantamiento de necesidades y la arquitectura hasta el despliegue y la operación. Trabajo con Next.js, NestJS, Prisma y PostgreSQL sobre arquitecturas limpias y multi-tenant, administro la infraestructura donde corren (Linux, Docker, Proxmox, Dokploy) e incorporo inteligencia artificial donde aporta valor. Enfoque estratégico y basado en datos para generar impacto medible.",
 
-  experienceAreas: [
+  highlights: [
     {
-      title: "Desarrollo de software",
-      items: [
-        "Análisis de requerimientos y traducción de necesidades de negocio en funcionalidades técnicas.",
-        "Aplicaciones web full-stack, APIs REST y servicios backend.",
-        "Modelado de datos, validaciones y migraciones.",
-        "Autenticación, autorización, roles y permisos.",
-        "Paneles administrativos, módulos operativos y herramientas internas.",
-        "Integración con servicios externos y sistemas empresariales.",
-      ],
+      value: "1.er lugar",
+      label: "Hackathon ITLA 2023",
+      detail: "Premio de RD$250,000 con un equipo de 5.",
     },
     {
-      title: "Infraestructura y operaciones de TI",
-      items: [
-        "Administración de servidores Linux y entornos Windows.",
-        "Virtualización y máquinas virtuales con Proxmox VE.",
-        "Despliegue y operación de servicios con Docker y Dokploy.",
-        "Redes, DNS, VPN, puntos de acceso y servicios internos.",
-        "Soporte técnico a usuarios y documentación de incidencias y procedimientos.",
-      ],
+      value: "+RD$1M",
+      label: "en ventas automatizadas",
+      detail: "Chatbots de venta conectados a CRM, ERP y web en CYP Group.",
     },
     {
-      title: "Automatización e inteligencia artificial",
-      items: [
-        "Flujos de automatización con n8n, APIs y webhooks.",
-        "Asistentes de IA orientados a procesos empresariales.",
-        "Modelos locales con Ollama y transcripción de voz con Whisper.",
-        "Modelos de lenguaje para consulta documental, clasificación y extracción de información.",
-      ],
+      value: "~3K commits",
+      label: "en DocDoc",
+      detail: "Plataforma completa para clínicas dentales.",
     },
   ],
 
-  // status refleja el estado real de cada proyecto; no describir como
-  // implementado algo que todavía es una propuesta.
+  experience: [
+    {
+      period: "2025 – Hoy", // CONFIRMAR fechas y cargo
+      company: "Prodal S.A.",
+      role: "Desarrollador de Software · TI",
+      place: "Santo Domingo",
+      text: "Desarrollo de sistemas internos y soporte de la infraestructura de TI. SIGMA: asistencia y horas trabajadas con relojes ZKTeco en tres localidades, aprobación en dos niveles y exportación a nómina. Angelito: app en producción para el equipo administrativo. Servidores Linux y Windows, virtualización con Proxmox, despliegues con Docker y Dokploy, redes y automatizaciones con n8n.",
+      tags: [
+        "Next.js",
+        "NestJS",
+        "Prisma",
+        "PostgreSQL",
+        "BullMQ",
+        "Redis",
+        "Proxmox",
+        "n8n",
+      ],
+    },
+    {
+      period: "2025 – 2026", // CONFIRMAR: inferido de la actividad de los repositorios
+      company: "CoopHispánica",
+      role: "Desarrollador Backend · Integraciones",
+      place: "",
+      text: "Backend del asistente conversacional oficial de la cooperativa en WhatsApp, app y web: identificación de socios, registro progresivo, verificación OTP y estado conversacional. Middleware en NestJS entre el bot de WhatsApp y el core bancario para consultar balances, movimientos y préstamos con respuestas bilingües. Simulador de préstamos en Flutter.",
+      tags: [
+        "Node.js",
+        "Express",
+        "NestJS",
+        "Prisma",
+        "MySQL",
+        "Redis",
+        "Botpress",
+        "ManyChat",
+        "Flutter",
+      ],
+    },
+    {
+      period: "2023 – 2025",
+      company: "CYP Group",
+      role: "Encargado del Depto. de TI / Senior Full Stack Developer",
+      place: "Remoto",
+      text: "Lideré la digitalización de la empresa con herramientas automatizadas. Desarrollé chatbots de venta totalmente automáticos que conectan CRM, ERP y sitios web diseñados por mí, y un chat para ventas masivas. Resultado: más de RD$1 millón en ventas en pocos meses.",
+      tags: ["Automatización", "Chatbots", "CRM / ERP", "E-commerce", "VoIP"],
+    },
+    {
+      period: "2024",
+      company: "Ministerio de la Presidencia",
+      role: "Desarrollador Backend (pasantía)",
+      place: "Santo Domingo",
+      text: "Desarrollo y optimización de sistemas internos con Laravel, Docker y Git, mejorando eficiencia y escalabilidad. Implementación de soluciones para procesos administrativos.",
+      tags: ["Laravel", "PHP", "Docker", "Git"],
+    },
+    {
+      period: "2023",
+      company: "Hackathon ITLA · Santo Domingo Motors",
+      role: "Desarrollador Full Stack",
+      place: "Santo Domingo",
+      text: "Con un equipo de 5 personas desarrollamos un sistema de gestión de ventas de automóviles con Vue y C#. Primer lugar y premio de RD$250,000.",
+      tags: ["Vue", "C#", "Trabajo en equipo"],
+    },
+    {
+      period: "2022 – 2023",
+      company: "Oriontek",
+      role: "Desarrollador Frontend",
+      place: "Santo Domingo",
+      text: "Diseño web y edición de temas para la plataforma de una empresa de EE. UU. que vende herramientas eléctricas industriales. Estandaricé la interfaz desde prototipos en Figma, adapté PHP y jQuery y optimicé los complementos de WordPress sin frenar los lanzamientos semanales.",
+      tags: ["PHP", "jQuery", "WordPress", "Figma"],
+    },
+    {
+      period: "2019 – 2021",
+      company: "Cyclopesoft",
+      role: "Desarrollador Full Stack",
+      place: "Santo Domingo",
+      text: "Diseñé y desarrollé la mayor parte de un sistema de ventas en C# con arquitectura en capas, usando Windows Forms, Entity Framework, Blazor y LINQ para consultas eficientes.",
+      tags: ["C#", ".NET", "Entity Framework", "Blazor", "LINQ"],
+    },
+  ],
+
+  // status refleja el estado real de cada proyecto.
   projects: [
     {
-      name: "Plataforma SaaS multiempresa",
+      name: "DocDoc",
+      kind: "Gestión de clínicas dentales",
+      status: "Terminado",
+      text: "Agenda, pacientes, odontograma, periodontograma, plan de tratamiento, cobros con NCF, finanzas, inventario e historia clínica para clínicas con varias sucursales. Sala de espera en tiempo real, WhatsApp, passkeys y doble factor. Backend con Clean Architecture y DDD, web en Next.js y app de escritorio para Windows.",
+      stack: [
+        "NestJS",
+        "Next.js",
+        "Tauri",
+        "Prisma",
+        "PostgreSQL",
+        "Turborepo",
+        "Cypress",
+        "WebAuthn",
+      ],
+      image: "/img/docdoc.webp",
+    },
+    {
+      name: "Money",
+      kind: "Finanzas personales inteligentes para RD",
       status: "En desarrollo",
-      description:
-        "Base técnica reutilizable para construir productos SaaS sin empezar desde cero. Contempla organizaciones y membresías, roles y permisos, sucursales, autenticación, auditoría y aislamiento de datos por tenant.",
-      stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "Docker", "Dokploy"],
+      text: "Registra gastos con el mínimo esfuerzo desde correos del banco, notificaciones, fotos de facturas con NCF, estados de cuenta y dictado. Un motor de conciliación decide si cada evidencia es un gasto nuevo o la prueba de uno existente, y evita el doble registro. Organiza todo por quincena, calcula cuánto puedes gastar hoy, detecta gastos fuera de lo normal y recurrentes, y maneja metas, patrimonio, deudas y sanes.",
+      stack: [
+        "Next.js 15",
+        "NestJS 11",
+        "Prisma",
+        "PostgreSQL",
+        "Redis",
+        "zod",
+        "pnpm monorepo",
+      ],
+      image: "/img/money.webp",
     },
     {
-      name: "Aplicación interna de gestión de tareas",
+      name: "KA$H POS",
+      kind: "Punto de venta y tienda en línea",
+      status: "Prototipo",
+      text: "Caja, productos, clientes, pagos, gastos e historial, más una tienda en línea que recibe pedidos por WhatsApp. Interfaz animada, modo oscuro y acceso con PIN.",
+      stack: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Motion",
+        "Zustand",
+        "Radix UI",
+      ],
+      image: "/img/kash.webp",
+    },
+    {
+      name: "Angelito Prodal",
+      kind: "App interna",
+      status: "En producción",
+      text: "Sorteo automático, listas de deseos, pistas anónimas, muro de fotos, playlist y avisos por WhatsApp. Cada persona entra con un enlace privado desde el celular, sin usuario ni contraseña.",
+      stack: [
+        "Node.js",
+        "JavaScript",
+        "Upstash Redis",
+        "Vercel Blob",
+        "Vercel",
+      ],
+      image: "/img/angelito.webp",
+      url: "https://angelito-prodal.vercel.app",
+    },
+    {
+      name: "TapTap",
+      kind: "SaaS de acceso biométrico para gimnasios",
       status: "En desarrollo",
-      description:
-        "Herramienta para centralizar tareas y actividades internas, con frontend conectado a una API propia y desplegada en infraestructura administrada con Dokploy.",
-      stack: ["API REST", "Dokploy"],
+      text: "Socios, membresías, enrolamiento de huellas y kiosko de entrada. Un servicio local habla con el lector ZKTeco o Hikvision de cada gimnasio y la suscripción se cobra con PayPal. Incluye panel de Super Admin para operar la plataforma.",
+      stack: [
+        "NestJS 11",
+        "Prisma 7",
+        "PostgreSQL",
+        "Next.js 16",
+        "Tailwind 4",
+        "Node bridge",
+        "PayPal",
+      ],
     },
     {
-      name: "Sistema de gestión odontológica",
-      status: "Implementación por fases",
-      description:
-        "Plataforma para digitalizar las operaciones clínicas y administrativas de una clínica de odontología y cirugía oral y maxilofacial: pacientes y expedientes, agenda, historial clínico, odontograma y tratamientos, con comunicación por WhatsApp y dictado de notas clínicas.",
-      stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "Docker", "Whisper"],
+      name: "SIGMA Ponche",
+      kind: "Asistencia y horas trabajadas · Prodal S.A.",
+      status: "En desarrollo",
+      text: "Recolecta marcajes de los relojes ZKTeco de tres localidades, calcula horas por reglas, gestiona la aprobación en dos niveles (encargado y RR. HH.) y genera la exportación a nómina.",
+      stack: [
+        "Next.js 15",
+        "NestJS",
+        "Prisma",
+        "PostgreSQL 16",
+        "BullMQ",
+        "Redis",
+        "zod",
+      ],
     },
     {
-      name: "Asistente de conocimiento interno con IA",
-      status: "Diseño y evaluación",
-      description:
-        "Asistente para el área de TI de una empresa industrial: consulta de usuarios y equipos asignados, historial de incidencias y documentación de procedimientos, con búsqueda contextual y respeto de permisos de acceso.",
-      stack: ["Ollama", "LLM", "RAG"],
+      name: "Asistente conversacional CoopHispánica",
+      kind: "Banca por chat para socios",
+      status: "",
+      text: "Asistente omnicanal (WhatsApp, app y web) con login OTP contra el core bancario, consulta de cuentas, movimientos y préstamos, registro de nuevos socios y respuestas bilingües con botones de acción.",
+      stack: [
+        "NestJS",
+        "Express",
+        "Prisma",
+        "MySQL",
+        "Redis",
+        "Botpress",
+        "ManyChat",
+        "Swagger",
+      ],
     },
     {
-      name: "Digitalización de procesos industriales",
-      status: "Propuesta",
-      description:
-        "Levantamiento y propuesta de digitalización para una empresa industrial: recepción de materia prima y báscula, garita y control de acceso, almacén y reportes operativos, integrados mediante APIs.",
-      stack: ["APIs REST", "n8n"],
+      name: "Core SaaS (Proyecto X)",
+      kind: "Base multi-tenant reutilizable",
+      status: "En construcción",
+      text: "Identidad, organizaciones, roles y permisos, auditoría, archivos y configuración para lanzar productos SaaS sin empezar de cero. Monolito modular con arquitectura hexagonal y aislamiento por tenant con RLS en PostgreSQL.",
+      stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "RLS", "Turborepo"],
+    },
+    {
+      name: "Chat App",
+      kind: "Chat en tiempo real",
+      status: "",
+      text: "Mensajería en tiempo real con autenticación JWT, desplegada como un solo servicio con Docker.",
+      stack: [
+        "React",
+        "Tailwind CSS",
+        "Express",
+        "Socket.IO",
+        "MongoDB",
+        "Docker",
+      ],
+      url: "https://github.com/bryandejesusrt/chat-app",
+    },
+  ],
+
+  moreWork: [
+    {
+      title: "Sitios web, landings y e-commerce",
+      text: "Clínica dental Dr. Danilo Brito, tienda de electrodomésticos CYP, hotel boutique White Rock B&B y catálogo de Electromueble Comercial.",
+      images: [
+        {
+          src: "/img/web-danilo.webp",
+          alt: "Sitio de la clínica dental Dr. Danilo Brito",
+        },
+        { src: "/img/web-cyp.webp", alt: "Tienda en línea de CYP Group" },
+        {
+          src: "/img/web-whiterock.webp",
+          alt: "Sitio del hotel White Rock B&B",
+        },
+        {
+          src: "/img/web-electromueble.webp",
+          alt: "Catálogo de Electromueble Comercial",
+        },
+      ],
+    },
+    {
+      title: "GymStronaut y Arrozal",
+      text: "Gestión de gimnasio (clientes, membresías, asistencia, pagos, inventario, caja y reportes) y una app de costos y cosechas de un arrozal migrada de Excel, con gráficas y API REST documentada.",
+    },
+    {
+      title: "Apps móviles",
+      text: "Proyectos en Flutter y Firebase.",
+      links: [
+        {
+          label: "Reportes 911",
+          url: "https://github.com/bryandejesusrt/emergency911",
+        },
+        {
+          label: "App de DIGESETT",
+          url: "https://github.com/bryandejesusrt/transitord",
+        },
+        {
+          label: "App para soldados",
+          url: "https://github.com/bryandejesusrt/war_20212239",
+        },
+        {
+          label: "Clon UI de Facebook",
+          url: "https://github.com/bryandejesusrt/facebook_clone_ui",
+        },
+        {
+          label: "Utilidades",
+          url: "https://github.com/bryandejesusrt/tools_app_flutter",
+        },
+        {
+          label: "Tareas",
+          url: "https://github.com/bryandejesusrt/ToDo_list_flutter",
+        },
+        {
+          label: "Películas",
+          url: "https://github.com/bryandejesusrt/Peliculas",
+        },
+      ],
+    },
+    {
+      title: "BI y análisis de datos",
+      text: "Tableros de costos, producción, ventas y eficiencia energética en Power BI, Tableau y Excel.",
+      images: [
+        {
+          src: "/img/bi-outdoorgear.webp",
+          alt: "Tablero de OutdoorGear en Power BI",
+        },
+      ],
     },
   ],
 
   contact: {
-    location: ["Distrito Nacional, Santo Domingo.", "República Dominicana. 🇩🇴"],
+    location: [
+      "Gazcue, Distrito Nacional.",
+      "Santo Domingo, República Dominicana. 🇩🇴",
+    ],
     mapsUrl:
-      "https://www.google.com/maps/@18.7794617,-70.1752168,8.83z?entry=ttu",
-    // Pendiente de confirmar: el texto visible y el enlace no coinciden.
-    phone: { label: "809-555-5555", href: "tel:+18298895669" },
+      "https://www.google.com/maps/search/?api=1&query=Gazcue%2C+Santo+Domingo",
+    phone: { label: "829-889-5669", href: "tel:+18298895669" },
     email: "bryandejesusrt@gmail.com",
   },
 
+  education: [
+    {
+      period: "2023 – 2024",
+      school: "Samsung Innovation Campus",
+      title: "Desarrollo de Software e Inteligencia Artificial",
+    },
+    {
+      period: "2021 – 2024",
+      school: "ITLA",
+      title: "Desarrollo de Software (egresado)",
+    },
+    {
+      period: "2018 – 2021",
+      school: "Politécnico Padre Fantino",
+      title: "Técnico en Desarrollo y Administración de Aplicaciones",
+    },
+  ],
+
   skills: [
     {
-      group: "Backend",
-      items: ["Node.js", "NestJS", "TypeScript", "Python", "Prisma", "APIs REST", "Webhooks"],
+      group: "Lenguajes",
+      items: ["TypeScript", "JavaScript", "C#", "Python", "PHP", "Dart", "SQL"],
     },
     {
       group: "Frontend y móvil",
-      items: ["React", "Next.js", "Tailwind CSS", "shadcn/ui", "Radix UI", "Flutter"],
+      items: [
+        "React",
+        "Next.js",
+        "Vue",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Motion",
+        "Flutter",
+        "Blazor",
+        "Tauri",
+      ],
     },
     {
-      group: "Bases de datos",
-      items: ["PostgreSQL", "MySQL", "Redis", "MongoDB", "SQL Server", "Oracle"],
+      group: "Backend",
+      items: [
+        "Node.js",
+        "NestJS",
+        "Express",
+        "Laravel",
+        ".NET / EF / LINQ",
+        "APIs REST",
+        "BullMQ",
+        "WebAuthn",
+      ],
+    },
+    {
+      group: "Datos",
+      items: [
+        "PostgreSQL",
+        "SQL Server (T-SQL)",
+        "Oracle (PL/SQL)",
+        "MySQL",
+        "MongoDB",
+        "Redis",
+        "Prisma",
+      ],
     },
     {
       group: "Infraestructura",
-      items: ["Docker", "Dokploy", "Proxmox VE", "Linux", "Traefik", "Cloudflare", "Tailscale"],
+      items: [
+        "Docker",
+        "Dokploy",
+        "Proxmox VE",
+        "Linux",
+        "Traefik",
+        "Cloudflare",
+        "Tailscale",
+        "Vercel",
+        "AWS",
+      ],
     },
     {
       group: "Automatización e IA",
-      items: ["n8n", "Ollama", "Whisper", "LLM"],
+      items: [
+        "n8n",
+        "Botpress",
+        "ManyChat",
+        "Chatbots",
+        "Ollama",
+        "Whisper",
+        "LLM",
+      ],
     },
     {
-      group: "Otras",
-      items: ["PHP (Laravel)", "C# .NET Framework", "Git"],
+      group: "Arquitectura",
+      items: [
+        "Clean Architecture",
+        "DDD",
+        "Hexagonal",
+        "Multi-tenant",
+        "SOLID",
+        "Patrones de diseño",
+      ],
+    },
+    {
+      group: "Integraciones",
+      items: [
+        "Biométricos ZKTeco / Hikvision",
+        "PayPal",
+        "WhatsApp",
+        "CRM / ERP",
+        "VoIP (AWS, Odoo)",
+      ],
+    },
+    {
+      group: "Calidad y herramientas",
+      items: ["Git / GitHub", "Turborepo", "pnpm", "Cypress", "Jest", "Jira"],
+    },
+    {
+      group: "BI y soporte TI",
+      items: [
+        "Power BI",
+        "Tableau",
+        "Excel avanzado",
+        "Help desk (Jira SM, Zendesk, InvGate)",
+        "Hardware",
+      ],
     },
   ],
 
   languages: [
     { name: "Español", level: "Nativo" },
-    { name: "Inglés", level: "Intermedio A2" },
+    { name: "Inglés", level: "A2 / B1" },
   ],
 
   // Solo se muestran los enlaces con url.
   links: [
     { label: "GitHub", url: "https://github.com/bryandejesusrt" },
-    { label: "LinkedIn", url: "" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/bryandejesusrt" },
+    { label: "Portafolio", url: "https://bryandejesusrt.vercel.app" },
   ],
 
   hobbies:

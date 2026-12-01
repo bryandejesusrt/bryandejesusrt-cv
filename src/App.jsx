@@ -48,8 +48,28 @@ const FolderIcon = (
   </svg>
 );
 
+const SquaresIcon = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={sectionIconClass}
+    aria-hidden="true"
+  >
+    <path
+      fillRule="evenodd"
+      d="M3 6a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3v2.25a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3V6ZM3 15.75a3 3 0 0 1 3-3h2.25a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2.25Zm9.75 0a3 3 0 0 1 3-3H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-2.25a3 3 0 0 1-3-3v-2.25Z"
+      clipRule="evenodd"
+    />
+  </svg>
+);
+
+const sectionTitleClass = "text-xl font-bold text-gray-800";
 const sidebarTitleClass = "text-md font-semibold pb-2 text-gray-800";
 const sidebarTextClass = "text-sm leading-6 text-gray-700";
+const chipClass =
+  "rounded border border-gray-200 px-1.5 py-0.5 text-xs text-gray-600";
+const linkClass = "text-sky-600 hover:underline";
 
 function App() {
   const { contact } = cv;
@@ -127,141 +147,281 @@ function App() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 mt-10 px-6 sm:px-14">
-          <main className="md:col-span-2 space-y-8">
-            {/* Perfil profesional */}
-            <section className="flex">
-              <div className="mt-1">{UserIcon}</div>
-              <div className="ml-2">
-                <h3 className="text-xl font-bold text-gray-800">
-                  Perfil profesional
-                </h3>
-                <p className="text-md text-left mt-2 text-gray-700 font-normal">
-                  {cv.summary}
+        <main>
+          {/* Logros destacados */}
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 px-6 sm:px-14">
+            {cv.highlights.map((highlight) => (
+              <li
+                key={highlight.label}
+                className="rounded-md bg-neutral-10 px-4 py-3 break-inside-avoid"
+              >
+                <p className="text-lg font-bold text-gray-800">
+                  {highlight.value}
+                </p>
+                <p className="text-sm font-medium text-gray-700">
+                  {highlight.label}
+                </p>
+                <p className="mt-1 text-xs text-gray-600">{highlight.detail}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 mt-10 px-6 sm:px-14">
+            <div className="md:col-span-2 space-y-10 min-w-0">
+              {/* Perfil profesional */}
+              <section className="flex">
+                <div className="mt-1">{UserIcon}</div>
+                <div className="ml-2">
+                  <h3 className={sectionTitleClass}>Perfil profesional</h3>
+                  <p className="text-md text-left mt-2 text-gray-700 font-normal">
+                    {cv.summary}
+                  </p>
+                </div>
+              </section>
+
+              {/* Experiencia */}
+              <section className="flex">
+                <div className="mt-1">{BriefcaseIcon}</div>
+                <div className="ml-2 w-full min-w-0">
+                  <h3 className={sectionTitleClass}>Experiencia</h3>
+                  <ol className="mt-3 space-y-6 border-l border-gray-200 pl-4">
+                    {cv.experience.map((job) => (
+                      <li
+                        key={`${job.company}-${job.period}`}
+                        className="relative break-inside-avoid"
+                      >
+                        <span
+                          className="absolute -left-[21px] top-2 h-2.5 w-2.5 rounded-full border-2 border-white bg-gray-400"
+                          aria-hidden="true"
+                        />
+                        <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                          {job.period}
+                          {job.place && ` · ${job.place}`}
+                        </p>
+                        <h4 className="text-md font-semibold text-gray-800">
+                          {job.company}
+                        </h4>
+                        <p className="text-sm text-gray-600">{job.role}</p>
+                        <p className="mt-1 text-sm text-gray-700">{job.text}</p>
+                        <ul className="mt-2 flex flex-wrap gap-1.5">
+                          {job.tags.map((tag) => (
+                            <li key={tag} className={chipClass}>
+                              {tag}
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </section>
+            </div>
+
+            <aside className="md:col-span-1 pt-1 md:pl-8 space-y-6">
+              <div>
+                <h2 className={sidebarTitleClass}>Datos Personales</h2>
+                <a href={contact.mapsUrl} target="_blank" rel="noreferrer">
+                  {contact.location.map((line) => (
+                    <p key={line} className={sidebarTextClass}>
+                      {line}
+                    </p>
+                  ))}
+                </a>
+                <p className={sidebarTextClass}>
+                  <a href={contact.phone.href}>{contact.phone.label}</a>
+                </p>
+                <p className="text-sm leading-6 text-sky-600 print:text-xs">
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 </p>
               </div>
-            </section>
 
-            {/* Áreas de experiencia */}
-            <section className="flex">
-              <div className="mt-1">{BriefcaseIcon}</div>
-              <div className="ml-2 w-full">
-                <h3 className="text-xl font-bold text-gray-800">
-                  Áreas de experiencia
-                </h3>
-                <div className="mt-2 space-y-4">
-                  {cv.experienceAreas.map((area) => (
-                    <div key={area.title}>
-                      <h4 className="text-md font-semibold text-gray-800">
-                        {area.title}
-                      </h4>
-                      <ul className="mt-1 list-disc pl-5 space-y-1 text-sm text-gray-700">
-                        {area.items.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
+              <div>
+                <h2 className={sidebarTitleClass}>Educación</h2>
+                <div className="space-y-3">
+                  {cv.education.map((item) => (
+                    <div key={item.school}>
+                      <p className="text-sm font-medium text-gray-800">
+                        {item.school}
+                      </p>
+                      <p className="text-sm text-gray-700">{item.title}</p>
+                      <p className="text-xs text-gray-500">{item.period}</p>
                     </div>
                   ))}
                 </div>
               </div>
-            </section>
 
+              <div>
+                <h2 className={sidebarTitleClass}>Competencias</h2>
+                <div className="space-y-2">
+                  {cv.skills.map((skill) => (
+                    <div key={skill.group}>
+                      <p className="text-sm font-medium text-gray-800">
+                        {skill.group}
+                      </p>
+                      <p className={sidebarTextClass}>
+                        {skill.items.join(", ")}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h2 className={sidebarTitleClass}>Idiomas</h2>
+                {cv.languages.map((language) => (
+                  <p key={language.name} className={sidebarTextClass}>
+                    {language.name} : {language.level}
+                  </p>
+                ))}
+              </div>
+
+              {visibleLinks.length > 0 && (
+                <div>
+                  <h2 className={sidebarTitleClass}>Links</h2>
+                  {visibleLinks.map((link) => (
+                    <p
+                      key={link.label}
+                      className="text-sm leading-6 text-sky-600"
+                    >
+                      <a href={link.url} target="_blank" rel="noreferrer">
+                        {link.label}
+                      </a>
+                    </p>
+                  ))}
+                </div>
+              )}
+
+              <div>
+                <h2 className={sidebarTitleClass}>Hobbies</h2>
+                <p className={sidebarTextClass}>{cv.hobbies}</p>
+              </div>
+            </aside>
+          </div>
+
+          <div className="mt-12 px-6 sm:px-14 space-y-12">
             {/* Proyectos */}
             <section className="flex">
               <div className="mt-1">{FolderIcon}</div>
-              <div className="ml-2 w-full">
-                <h3 className="text-xl font-bold text-gray-800">Proyectos</h3>
-                <div className="mt-2 space-y-5">
+              <div className="ml-2 w-full min-w-0">
+                <h3 className={sectionTitleClass}>Proyectos destacados</h3>
+                <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
                   {cv.projects.map((project) => (
                     <article key={project.name} className="break-inside-avoid">
+                      {project.image && (
+                        <a
+                          href={project.image}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mb-3 block overflow-hidden rounded-md border border-gray-200 print:hidden"
+                        >
+                          <img
+                            src={project.image}
+                            alt={`Captura de ${project.name}`}
+                            loading="lazy"
+                            className="aspect-video w-full object-cover object-top"
+                          />
+                        </a>
+                      )}
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <h4 className="text-md font-semibold text-gray-800">
                           {project.name}
                         </h4>
-                        <span className="rounded-full bg-neutral-10 px-2 py-0.5 text-xs text-gray-600">
-                          {project.status}
-                        </span>
+                        {project.status && (
+                          <span className="rounded-full bg-neutral-10 px-2 py-0.5 text-xs text-gray-600">
+                            {project.status}
+                          </span>
+                        )}
                       </div>
+                      <p className="text-sm text-gray-500">{project.kind}</p>
                       <p className="mt-1 text-sm text-gray-700">
-                        {project.description}
+                        {project.text}
                       </p>
                       <ul className="mt-2 flex flex-wrap gap-1.5">
                         {project.stack.map((tech) => (
-                          <li
-                            key={tech}
-                            className="rounded border border-gray-200 px-1.5 py-0.5 text-xs text-gray-600"
-                          >
+                          <li key={tech} className={chipClass}>
                             {tech}
                           </li>
                         ))}
                       </ul>
+                      {project.url && (
+                        <p className="mt-2 text-sm">
+                          <a
+                            href={project.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className={linkClass}
+                          >
+                            Ver proyecto ↗
+                          </a>
+                        </p>
+                      )}
                     </article>
                   ))}
                 </div>
               </div>
             </section>
-          </main>
 
-          <aside className="md:col-span-1 pt-1 md:pl-8 space-y-6">
-            <div>
-              <h2 className={sidebarTitleClass}>Datos Personales</h2>
-              <a href={contact.mapsUrl} target="_blank" rel="noreferrer">
-                {contact.location.map((line) => (
-                  <p key={line} className={sidebarTextClass}>
-                    {line}
-                  </p>
-                ))}
-              </a>
-              <p className={sidebarTextClass}>
-                <a href={contact.phone.href}>{contact.phone.label}</a>
-              </p>
-              <p className="text-sm leading-6 text-sky-600 print:text-xs">
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              </p>
-            </div>
-
-            <div>
-              <h2 className={sidebarTitleClass}>Competencias</h2>
-              <div className="space-y-2">
-                {cv.skills.map((skill) => (
-                  <div key={skill.group}>
-                    <p className="text-sm font-medium text-gray-800">
-                      {skill.group}
-                    </p>
-                    <p className={sidebarTextClass}>{skill.items.join(", ")}</p>
-                  </div>
-                ))}
+            {/* Más trabajo */}
+            <section className="flex">
+              <div className="mt-1">{SquaresIcon}</div>
+              <div className="ml-2 w-full min-w-0">
+                <h3 className={sectionTitleClass}>Más trabajo</h3>
+                <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
+                  {cv.moreWork.map((work) => (
+                    <div key={work.title} className="break-inside-avoid">
+                      <h4 className="text-md font-semibold text-gray-800">
+                        {work.title}
+                      </h4>
+                      <p className="mt-1 text-sm text-gray-700">{work.text}</p>
+                      {work.images && (
+                        <div
+                          className={`mt-3 grid gap-2 print:hidden ${
+                            work.images.length > 1
+                              ? "grid-cols-2"
+                              : "grid-cols-1"
+                          }`}
+                        >
+                          {work.images.map((image) => (
+                            <a
+                              key={image.src}
+                              href={image.src}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="block overflow-hidden rounded-md border border-gray-200"
+                            >
+                              <img
+                                src={image.src}
+                                alt={image.alt}
+                                loading="lazy"
+                                className="aspect-video w-full object-cover object-left-top"
+                              />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                      {work.links && (
+                        <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                          {work.links.map((link) => (
+                            <li key={link.url}>
+                              <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className={linkClass}
+                              >
+                                {link.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-
-            <div>
-              <h2 className={sidebarTitleClass}>Idiomas</h2>
-              {cv.languages.map((language) => (
-                <p key={language.name} className={sidebarTextClass}>
-                  {language.name} : {language.level}
-                </p>
-              ))}
-            </div>
-
-            {visibleLinks.length > 0 && (
-              <div>
-                <h2 className={sidebarTitleClass}>Links</h2>
-                {visibleLinks.map((link) => (
-                  <p key={link.label} className="text-sm leading-6 text-sky-600">
-                    <a href={link.url} target="_blank" rel="noreferrer">
-                      {link.label}
-                    </a>
-                  </p>
-                ))}
-              </div>
-            )}
-
-            <div>
-              <h2 className={sidebarTitleClass}>Hobbies</h2>
-              <p className={sidebarTextClass}>{cv.hobbies}</p>
-            </div>
-          </aside>
-        </div>
+            </section>
+          </div>
+        </main>
       </div>
     </>
   );
