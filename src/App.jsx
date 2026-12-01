@@ -1,7 +1,8 @@
+import { useEffect, useState } from "react";
 import "./App.css";
 import { cv } from "./data/cv";
 
-const sectionIconClass = "w-4 h-6 text-gray-800 shrink-0";
+const sectionIconClass = "w-4 h-6 text-gray-800 dark:text-gray-300 shrink-0";
 
 const UserIcon = (
   <svg
@@ -64,67 +65,125 @@ const SquaresIcon = (
   </svg>
 );
 
-const sectionTitleClass = "text-xl font-bold text-gray-800";
-const sidebarTitleClass = "text-md font-semibold pb-2 text-gray-800";
-const sidebarTextClass = "text-sm leading-6 text-gray-700";
+const PhoneIcon = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={sectionIconClass}
+    aria-hidden="true"
+  >
+    <path d="M10.5 18.75a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5h-3Z" />
+    <path
+      fillRule="evenodd"
+      d="M8.625.75A3.375 3.375 0 0 0 5.25 4.125v15.75a3.375 3.375 0 0 0 3.375 3.375h6.75a3.375 3.375 0 0 0 3.375-3.375V4.125A3.375 3.375 0 0 0 15.375.75h-6.75ZM7.5 4.125C7.5 3.504 8.004 3 8.625 3H9.75v.375c0 .621.504 1.125 1.125 1.125h2.25c.621 0 1.125-.504 1.125-1.125V3h1.125c.621 0 1.125.504 1.125 1.125v15.75c0 .621-.504 1.125-1.125 1.125h-6.75A1.125 1.125 0 0 1 7.5 19.875V4.125Z"
+      clipRule="evenodd"
+    />
+  </svg>
+);
+
+const sectionTitleClass =
+  "text-xl font-bold text-gray-800 dark:text-gray-100 break-after-avoid";
+const sidebarTitleClass =
+  "text-md font-semibold pb-2 text-gray-800 dark:text-gray-100 break-after-avoid";
+const sidebarTextClass = "text-sm leading-6 text-gray-700 dark:text-gray-300";
 const chipClass =
-  "rounded border border-gray-200 px-1.5 py-0.5 text-xs text-gray-600";
-const linkClass = "text-sky-600 hover:underline";
+  "rounded border border-gray-200 dark:border-gray-700 px-1.5 py-0.5 text-xs text-gray-600 dark:text-gray-400";
+const linkClass = "text-sky-600 dark:text-sky-400 hover:underline";
+
+const THEME_KEY = "cv-theme";
+
+// index.html aplica la clase "dark" antes de pintar (tema guardado o del
+// sistema); el estado arranca de ahí para no parpadear.
+function readInitialTheme() {
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function themeButtonClass(active) {
+  return `rounded-md transition-colors ${
+    active
+      ? "text-gray-800 dark:text-gray-100"
+      : "text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+  }`;
+}
 
 function App() {
   const { contact } = cv;
   const visibleLinks = cv.links.filter((link) => link.url);
+  const [theme, setTheme] = useState(readInitialTheme);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
+
+  // Solo se guarda cuando la persona elige; si no, manda el tema del sistema.
+  const chooseTheme = (next) => {
+    setTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // Sin almacenamiento disponible: el tema dura lo que dure la visita.
+    }
+  };
 
   return (
     <>
-      <div className="max-w-4xl shadow-container-shadow rounded-md pb-16 my-12 bg-white mx-auto max-md:h-full max-sm:min-w-60 print:shadow-none print:my-0 print:pb-0">
+      <div className="max-w-4xl shadow-container-shadow dark:shadow-none rounded-md pb-16 my-12 bg-white dark:bg-gray-900 mx-auto max-md:h-full max-sm:min-w-60 print:shadow-none print:my-0 print:pb-0">
         <div className="container grid grid-flow-row mx-auto pt-12 px-6 sm:px-14 relative">
-          <h1 className="font-sans font-medium text-4xl leading-10 text-black-text pr-28 sm:pr-0">
+          <h1 className="font-sans font-medium text-4xl leading-10 text-black-text dark:text-gray-50 pr-28 sm:pr-0">
             {cv.name.first} <span className="md:block">{cv.name.last}</span>
           </h1>
-          <p className="mt-1 text-sm font-normal text-neutral-800">
+          <p className="mt-1 text-sm font-normal text-neutral-800 dark:text-gray-300">
             {cv.headline}
           </p>
 
           <div className="absolute top-10 right-4 sm:right-12 mt-4 mr-4 flex flex-row gap-5 items-end print:hidden">
-            <svg
-              className="p-1 cursor-pointer text-gray-400"
-              width="25"
-              height="25"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="currentColor"
+            <button
+              type="button"
+              onClick={() => chooseTheme("light")}
+              title="Tema claro"
+              aria-label="Tema claro"
+              aria-pressed={theme === "light"}
+              className={themeButtonClass(theme === "light")}
             >
-              <path
-                className="c40us "
-                d="M7 0h2v2H7zM12.88 1.637l1.414 1.415-1.415 1.413-1.413-1.414zM14 7h2v2h-2zM12.95 14.433l-1.414-1.413 1.413-1.415 1.415 1.414zM7 14h2v2H7zM2.98 14.364l-1.413-1.415 1.414-1.414 1.414 1.415zM0 7h2v2H0zM3.05 1.706 4.463 3.12 3.05 4.535 1.636 3.12z"
-              ></path>
-              <path
-                className="cwnoo"
-                d="M8 4C5.8 4 4 5.8 4 8s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4Z"
-              ></path>
-            </svg>
-            <svg
-              className="p-1 cursor-pointer text-gray-400"
-              width="25"
-              height="25"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="currentColor"
+              <svg
+                width="25"
+                height="25"
+                viewBox="-4 -4 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M7 0h2v2H7zM12.88 1.637l1.414 1.415-1.415 1.413-1.413-1.414zM14 7h2v2h-2zM12.95 14.433l-1.414-1.413 1.413-1.415 1.415 1.414zM7 14h2v2H7zM2.98 14.364l-1.413-1.415 1.414-1.414 1.414 1.415zM0 7h2v2H0zM3.05 1.706 4.463 3.12 3.05 4.535 1.636 3.12z" />
+                <path d="M8 4C5.8 4 4 5.8 4 8s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4Z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={() => chooseTheme("dark")}
+              title="Tema oscuro"
+              aria-label="Tema oscuro"
+              aria-pressed={theme === "dark"}
+              className={themeButtonClass(theme === "dark")}
             >
-              <path
-                className="cwnoo"
-                d="M6.2 1C3.2 1.8 1 4.6 1 7.9 1 11.8 4.2 15 8.1 15c3.3 0 6-2.2 6.9-5.2C9.7 11.2 4.8 6.3 6.2 1Z"
-              ></path>
-              <path
-                className="c4foe"
-                d="M12.5 5a.625.625 0 0 1-.625-.625 1.252 1.252 0 0 0-1.25-1.25.625.625 0 1 1 0-1.25 1.252 1.252 0 0 0 1.25-1.25.625.625 0 1 1 1.25 0c.001.69.56 1.249 1.25 1.25a.625.625 0 1 1 0 1.25c-.69.001-1.249.56-1.25 1.25A.625.625 0 0 1 12.5 5Z"
-              ></path>
-            </svg>
+              <svg
+                width="25"
+                height="25"
+                viewBox="-4 -4 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M6.2 1C3.2 1.8 1 4.6 1 7.9 1 11.8 4.2 15 8.1 15c3.3 0 6-2.2 6.9-5.2C9.7 11.2 4.8 6.3 6.2 1Z" />
+                <path d="M12.5 5a.625.625 0 0 1-.625-.625 1.252 1.252 0 0 0-1.25-1.25.625.625 0 1 1 0-1.25 1.252 1.252 0 0 0 1.25-1.25.625.625 0 1 1 1.25 0c.001.69.56 1.249 1.25 1.25a.625.625 0 1 1 0 1.25c-.69.001-1.249.56-1.25 1.25A.625.625 0 0 1 12.5 5Z" />
+              </svg>
+            </button>
             <button
               type="button"
               onClick={() => window.print()}
               title="Descargar CV en PDF"
               aria-label="Descargar CV en PDF"
-              className="text-gray-400 hover:text-gray-600"
+              className="rounded-md text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -153,15 +212,17 @@ function App() {
             {cv.highlights.map((highlight) => (
               <li
                 key={highlight.label}
-                className="rounded-md bg-neutral-10 px-4 py-3 break-inside-avoid"
+                className="rounded-md bg-neutral-10 dark:bg-gray-800 px-4 py-3 break-inside-avoid"
               >
-                <p className="text-lg font-bold text-gray-800">
+                <p className="text-lg font-bold text-gray-800 dark:text-gray-100">
                   {highlight.value}
                 </p>
-                <p className="text-sm font-medium text-gray-700">
+                <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                   {highlight.label}
                 </p>
-                <p className="mt-1 text-xs text-gray-600">{highlight.detail}</p>
+                <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
+                  {highlight.detail}
+                </p>
               </li>
             ))}
           </ul>
@@ -173,7 +234,7 @@ function App() {
                 <div className="mt-1">{UserIcon}</div>
                 <div className="ml-2">
                   <h3 className={sectionTitleClass}>Perfil profesional</h3>
-                  <p className="text-md text-left mt-2 text-gray-700 font-normal">
+                  <p className="text-md text-left mt-2 text-gray-700 dark:text-gray-300 font-normal">
                     {cv.summary}
                   </p>
                 </div>
@@ -184,25 +245,29 @@ function App() {
                 <div className="mt-1">{BriefcaseIcon}</div>
                 <div className="ml-2 w-full min-w-0">
                   <h3 className={sectionTitleClass}>Experiencia</h3>
-                  <ol className="mt-3 space-y-6 border-l border-gray-200 pl-4">
+                  <ol className="mt-3 space-y-6 border-l border-gray-200 dark:border-gray-700 pl-4">
                     {cv.experience.map((job) => (
                       <li
                         key={`${job.company}-${job.period}`}
                         className="relative break-inside-avoid"
                       >
                         <span
-                          className="absolute -left-[21px] top-2 h-2.5 w-2.5 rounded-full border-2 border-white bg-gray-400"
+                          className="absolute -left-[21px] top-2 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-gray-900 bg-gray-400"
                           aria-hidden="true"
                         />
-                        <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                        <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
                           {job.period}
                           {job.place && ` · ${job.place}`}
                         </p>
-                        <h4 className="text-md font-semibold text-gray-800">
+                        <h4 className="text-md font-semibold text-gray-800 dark:text-gray-100">
                           {job.company}
                         </h4>
-                        <p className="text-sm text-gray-600">{job.role}</p>
-                        <p className="mt-1 text-sm text-gray-700">{job.text}</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                          {job.role}
+                        </p>
+                        <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">
+                          {job.text}
+                        </p>
                         <ul className="mt-2 flex flex-wrap gap-1.5">
                           {job.tags.map((tag) => (
                             <li key={tag} className={chipClass}>
@@ -218,7 +283,7 @@ function App() {
             </div>
 
             <aside className="md:col-span-1 pt-1 md:pl-8 space-y-6">
-              <div>
+              <div className="break-inside-avoid">
                 <h2 className={sidebarTitleClass}>Datos Personales</h2>
                 <a href={contact.mapsUrl} target="_blank" rel="noreferrer">
                   {contact.location.map((line) => (
@@ -230,21 +295,25 @@ function App() {
                 <p className={sidebarTextClass}>
                   <a href={contact.phone.href}>{contact.phone.label}</a>
                 </p>
-                <p className="text-sm leading-6 text-sky-600 print:text-xs">
+                <p className="text-sm leading-6 text-sky-600 dark:text-sky-400 print:text-xs">
                   <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 </p>
               </div>
 
-              <div>
+              <div className="break-inside-avoid">
                 <h2 className={sidebarTitleClass}>Educación</h2>
                 <div className="space-y-3">
                   {cv.education.map((item) => (
-                    <div key={item.school}>
-                      <p className="text-sm font-medium text-gray-800">
+                    <div key={item.school} className="break-inside-avoid">
+                      <p className="text-sm font-medium text-gray-800 dark:text-gray-100">
                         {item.school}
                       </p>
-                      <p className="text-sm text-gray-700">{item.title}</p>
-                      <p className="text-xs text-gray-500">{item.period}</p>
+                      <p className="text-sm text-gray-700 dark:text-gray-300">
+                        {item.title}
+                      </p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                        {item.period}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -254,8 +323,8 @@ function App() {
                 <h2 className={sidebarTitleClass}>Competencias</h2>
                 <div className="space-y-2">
                   {cv.skills.map((skill) => (
-                    <div key={skill.group}>
-                      <p className="text-sm font-medium text-gray-800">
+                    <div key={skill.group} className="break-inside-avoid">
+                      <p className="text-sm font-medium text-gray-800 dark:text-gray-100">
                         {skill.group}
                       </p>
                       <p className={sidebarTextClass}>
@@ -266,7 +335,7 @@ function App() {
                 </div>
               </div>
 
-              <div>
+              <div className="break-inside-avoid">
                 <h2 className={sidebarTitleClass}>Idiomas</h2>
                 {cv.languages.map((language) => (
                   <p key={language.name} className={sidebarTextClass}>
@@ -276,12 +345,12 @@ function App() {
               </div>
 
               {visibleLinks.length > 0 && (
-                <div>
+                <div className="break-inside-avoid">
                   <h2 className={sidebarTitleClass}>Links</h2>
                   {visibleLinks.map((link) => (
                     <p
                       key={link.label}
-                      className="text-sm leading-6 text-sky-600"
+                      className="text-sm leading-6 text-sky-600 dark:text-sky-400"
                     >
                       <a href={link.url} target="_blank" rel="noreferrer">
                         {link.label}
@@ -291,7 +360,7 @@ function App() {
                 </div>
               )}
 
-              <div>
+              <div className="break-inside-avoid">
                 <h2 className={sidebarTitleClass}>Hobbies</h2>
                 <p className={sidebarTextClass}>{cv.hobbies}</p>
               </div>
@@ -312,7 +381,7 @@ function App() {
                           href={project.image}
                           target="_blank"
                           rel="noreferrer"
-                          className="mb-3 block overflow-hidden rounded-md border border-gray-200 print:hidden"
+                          className="mb-3 block overflow-hidden rounded-md border border-gray-200 dark:border-gray-700 print:hidden"
                         >
                           <img
                             src={project.image}
@@ -323,17 +392,19 @@ function App() {
                         </a>
                       )}
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <h4 className="text-md font-semibold text-gray-800">
+                        <h4 className="text-md font-semibold text-gray-800 dark:text-gray-100">
                           {project.name}
                         </h4>
                         {project.status && (
-                          <span className="rounded-full bg-neutral-10 px-2 py-0.5 text-xs text-gray-600">
+                          <span className="rounded-full bg-neutral-10 dark:bg-gray-800 px-2 py-0.5 text-xs text-gray-600 dark:text-gray-400">
                             {project.status}
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-gray-500">{project.kind}</p>
-                      <p className="mt-1 text-sm text-gray-700">
+                      <p className="text-sm text-gray-500 dark:text-gray-400">
+                        {project.kind}
+                      </p>
+                      <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">
                         {project.text}
                       </p>
                       <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -369,10 +440,12 @@ function App() {
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
                   {cv.moreWork.map((work) => (
                     <div key={work.title} className="break-inside-avoid">
-                      <h4 className="text-md font-semibold text-gray-800">
+                      <h4 className="text-md font-semibold text-gray-800 dark:text-gray-100">
                         {work.title}
                       </h4>
-                      <p className="mt-1 text-sm text-gray-700">{work.text}</p>
+                      <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">
+                        {work.text}
+                      </p>
                       {work.images && (
                         <div
                           className={`mt-3 grid gap-2 print:hidden ${
@@ -387,7 +460,7 @@ function App() {
                               href={image.src}
                               target="_blank"
                               rel="noreferrer"
-                              className="block overflow-hidden rounded-md border border-gray-200"
+                              className="block overflow-hidden rounded-md border border-gray-200 dark:border-gray-700"
                             >
                               <img
                                 src={image.src}
@@ -418,6 +491,64 @@ function App() {
                     </div>
                   ))}
                 </div>
+              </div>
+            </section>
+            {/* Apps móviles */}
+            <section className="flex">
+              <div className="mt-1">{PhoneIcon}</div>
+              <div className="ml-2 w-full min-w-0">
+                <h3 className={sectionTitleClass}>Apps móviles</h3>
+                <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">
+                  Apps en Flutter, Firebase e Ionic.
+                </p>
+                <ul className="mt-4 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-x-3 gap-y-5 print:hidden">
+                  {cv.mobileApps.flatMap((app) =>
+                    app.images.map((image) => (
+                      <li key={image.src}>
+                        <a
+                          href={app.url || image.src}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="block overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-900"
+                        >
+                          <img
+                            src={image.src}
+                            alt={image.alt}
+                            loading="lazy"
+                            className="aspect-[9/19] w-full object-cover object-top"
+                          />
+                        </a>
+                        <p className="mt-1.5 text-xs font-medium text-gray-800 dark:text-gray-100">
+                          {app.name}
+                        </p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                          {app.detail}
+                        </p>
+                      </li>
+                    )),
+                  )}
+                </ul>
+                <ul className="mt-3 hidden print:block text-sm text-gray-700 dark:text-gray-300">
+                  {cv.mobileApps.map((app) => (
+                    <li key={app.name}>
+                      {app.name} · {app.detail}
+                    </li>
+                  ))}
+                </ul>
+                <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  {cv.mobileAppsNoImage.map((link) => (
+                    <li key={link.url}>
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={linkClass}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </section>
           </div>

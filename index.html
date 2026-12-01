@@ -5,6 +5,20 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="CV de Bryan De Jesús Rosa Tavarez, desarrollador de software full-stack, infraestructura y automatización." />
+    <script>
+      // Aplica el tema antes de pintar para evitar un destello: el elegido
+      // por la persona o, si no eligió, el del sistema.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("cv-theme");
+        } catch (e) {}
+        var dark = saved
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
     <title>Bryan De Jesús Rosa Tavarez</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

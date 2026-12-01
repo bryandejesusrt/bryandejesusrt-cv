@@ -5,6 +5,21 @@ body {
   background-color: #eff2f9;
 }
 
+@media screen {
+  .dark {
+    color-scheme: dark;
+  }
+  .dark body {
+    background-color: #0b1120;
+  }
+}
+
+/* PDF: hoja A4 con márgenes propios y fondo blanco. */
+@page {
+  size: A4;
+  margin: 12mm 0;
+}
+
 @media print {
   body {
     background-color: #fff;

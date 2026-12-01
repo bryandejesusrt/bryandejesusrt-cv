@@ -1,5 +1,8 @@
 /* eslint-env node */
 module.exports = {
+  // El tema oscuro se activa con la clase "dark" en <html> y solo en pantalla:
+  // al imprimir o guardar el PDF el CV sale siempre en claro.
+  darkMode: ["variant", "@media screen { &:is(.dark *) }"],
   content: [
     "./src/**/*.{js,jsx,ts,tsx}",
     "node_modules/flowbite-react/lib/esm/**/*.js",

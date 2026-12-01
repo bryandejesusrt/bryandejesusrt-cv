@@ -268,40 +268,6 @@ export const cv = {
       text: "Gestión de gimnasio (clientes, membresías, asistencia, pagos, inventario, caja y reportes) y una app de costos y cosechas de un arrozal migrada de Excel, con gráficas y API REST documentada.",
     },
     {
-      title: "Apps móviles",
-      text: "Proyectos en Flutter y Firebase.",
-      links: [
-        {
-          label: "Reportes 911",
-          url: "https://github.com/bryandejesusrt/emergency911",
-        },
-        {
-          label: "App de DIGESETT",
-          url: "https://github.com/bryandejesusrt/transitord",
-        },
-        {
-          label: "App para soldados",
-          url: "https://github.com/bryandejesusrt/war_20212239",
-        },
-        {
-          label: "Clon UI de Facebook",
-          url: "https://github.com/bryandejesusrt/facebook_clone_ui",
-        },
-        {
-          label: "Utilidades",
-          url: "https://github.com/bryandejesusrt/tools_app_flutter",
-        },
-        {
-          label: "Tareas",
-          url: "https://github.com/bryandejesusrt/ToDo_list_flutter",
-        },
-        {
-          label: "Películas",
-          url: "https://github.com/bryandejesusrt/Peliculas",
-        },
-      ],
-    },
-    {
       title: "BI y análisis de datos",
       text: "Tableros de costos, producción, ventas y eficiencia energética en Power BI, Tableau y Excel.",
       images: [
@@ -310,6 +276,110 @@ export const cv = {
           alt: "Tablero de OutdoorGear en Power BI",
         },
       ],
+    },
+  ],
+
+  // Capturas extraídas del CV en PDF anterior y de los repositorios.
+  // Las apps sin captura disponible van en mobileAppsNoImage.
+  mobileApps: [
+    {
+      name: "Agente de Tránsito RD",
+      detail: "DIGESETT · Flutter",
+      url: "https://github.com/bryandejesusrt/transitord",
+      images: [
+        {
+          src: "/img/apps/digesett-login.webp",
+          alt: "Inicio de sesión de la app de DIGESETT",
+        },
+        {
+          src: "/img/apps/transitord-inicio.webp",
+          alt: "Inicio de Transitord con clima, horóscopo y noticias",
+        },
+      ],
+    },
+    {
+      name: "CleanNow",
+      detail: "Servicios de limpieza",
+      url: "",
+      images: [
+        {
+          src: "/img/apps/cleannow-inicio.webp",
+          alt: "Inicio de CleanNow para solicitar una limpieza",
+        },
+        {
+          src: "/img/apps/cleannow-solicitudes.webp",
+          alt: "Solicitudes activas de CleanNow con acceso al chat",
+        },
+      ],
+    },
+    {
+      name: "Juega Ya!",
+      detail: "Jugadas de lotería",
+      url: "",
+      images: [
+        {
+          src: "/img/apps/juega-ya.webp",
+          alt: "Inicio de Juega Ya! con balance y promociones",
+        },
+      ],
+    },
+    {
+      name: "Minerd Codex",
+      detail: "Visitas a centros educativos",
+      url: "",
+      images: [
+        {
+          src: "/img/apps/minerd-login.webp",
+          alt: "Inicio de sesión de Minerd Codex con cédula",
+        },
+        { src: "/img/apps/minerd-menu.webp", alt: "Menú de Minerd Codex" },
+      ],
+    },
+    {
+      name: "App de herramientas",
+      detail: "Flutter",
+      url: "https://github.com/bryandejesusrt/tools_app_flutter",
+      images: [
+        {
+          src: "/img/apps/herramientas-universidades.webp",
+          alt: "Búsqueda de universidades por país",
+        },
+        {
+          src: "/img/apps/herramientas-noticias.webp",
+          alt: "Noticias del periódico Hoy",
+        },
+      ],
+    },
+    {
+      name: "Clon UI de Facebook",
+      detail: "Flutter · Firebase",
+      url: "https://github.com/bryandejesusrt/facebook_clone_ui",
+      images: [
+        { src: "/img/apps/facebook.webp", alt: "Inicio del clon de Facebook" },
+      ],
+    },
+    {
+      name: "Lista de tareas",
+      detail: "Flutter",
+      url: "https://github.com/bryandejesusrt/ToDo_list_flutter",
+      images: [
+        { src: "/img/apps/tareas.webp", alt: "Lista de tareas en iPhone" },
+      ],
+    },
+  ],
+
+  mobileAppsNoImage: [
+    {
+      label: "Reportes 911 (Ionic + React)",
+      url: "https://github.com/bryandejesusrt/emergency911",
+    },
+    {
+      label: "Diario de Guerra (Flutter)",
+      url: "https://github.com/bryandejesusrt/war_20212239",
+    },
+    {
+      label: "Simulador de préstamos CoopHispánica (Flutter)",
+      url: "https://github.com/bryandejesusrt/loancoophispana",
     },
   ],
 
