@@ -234,7 +234,7 @@ function App() {
                 <div className="mt-1">{UserIcon}</div>
                 <div className="ml-2">
                   <h3 className={sectionTitleClass}>Perfil profesional</h3>
-                  <p className="text-md text-left mt-2 text-gray-700 dark:text-gray-300 font-normal">
+                  <p className="text-md print:text-sm text-left mt-2 text-gray-700 dark:text-gray-300 font-normal">
                     {cv.summary}
                   </p>
                 </div>
@@ -494,7 +494,7 @@ function App() {
               </div>
             </section>
             {/* Apps móviles */}
-            <section className="flex">
+            <section className="flex break-inside-avoid">
               <div className="mt-1">{PhoneIcon}</div>
               <div className="ml-2 w-full min-w-0">
                 <h3 className={sectionTitleClass}>Apps móviles</h3>

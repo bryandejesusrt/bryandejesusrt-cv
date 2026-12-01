@@ -1,16 +1,16 @@
 // Contenido del CV. Para actualizar información, editar este archivo;
 // App.jsx solo se encarga de la presentación.
 //
-// Fuentes: CV en PDF anterior, portfolio-v1 (src/data.js) y los repositorios
-// de cada proyecto. Lo marcado con CONFIRMAR es una inferencia.
+// Fuentes: CV en PDF anterior, portfolio-v1 (src/data.js), los repositorios
+// de cada proyecto y lo que Bryan contó directamente. Lo marcado con CONFIRMAR es una inferencia.
 
 export const cv = {
   name: { first: "Bryan De Jesús Rosa", last: "Tavarez" },
   headline:
-    "Desarrollador Full Stack · Sistemas empresariales, integraciones y automatización",
+    "Desarrollador Full Stack · Automatización con IA, sistemas empresariales e infraestructura",
 
   summary:
-    "Desarrollador Full Stack desde 2019. Construyo sistemas de gestión, integraciones con hardware, asistentes conversacionales y automatizaciones que mueven negocios reales: desde el levantamiento de necesidades y la arquitectura hasta el despliegue y la operación. Trabajo con Next.js, NestJS, Prisma y PostgreSQL sobre arquitecturas limpias y multi-tenant, administro la infraestructura donde corren (Linux, Docker, Proxmox, Dokploy) e incorporo inteligencia artificial donde aporta valor. Enfoque estratégico y basado en datos para generar impacto medible.",
+    "Desarrollador Full Stack desde 2019. Construyo sistemas de gestión, plataformas de pago, chatbots y agentes de IA, integraciones con hardware y automatizaciones que mueven negocios reales, desde el levantamiento de necesidades y la arquitectura hasta el despliegue y la operación. Trabajo con Next.js, NestJS, Prisma y PostgreSQL sobre arquitecturas limpias y multi-tenant, automatizo con n8n y Vapi, y administro la infraestructura donde corren: servidores Linux y Windows Server, Proxmox, Docker y redes con Fortinet y MikroTik. Enfoque estratégico y basado en datos para generar impacto medible.",
 
   highlights: [
     {
@@ -32,37 +32,46 @@ export const cv = {
 
   experience: [
     {
-      period: "2025 – Hoy", // CONFIRMAR fechas y cargo
+      period: "2025 – Hoy", // ~1 año y 8 meses a dic. 2026. CONFIRMAR cargo exacto
       company: "Prodal S.A.",
-      role: "Desarrollador de Software · TI",
+      role: "Analista de Sistemas · Desarrollo de Software",
       place: "Santo Domingo",
-      text: "Desarrollo de sistemas internos y soporte de la infraestructura de TI. SIGMA: asistencia y horas trabajadas con relojes ZKTeco en tres localidades, aprobación en dos niveles y exportación a nómina. Angelito: app en producción para el equipo administrativo. Servidores Linux y Windows, virtualización con Proxmox, despliegues con Docker y Dokploy, redes y automatizaciones con n8n.",
+      text: "Análisis de sistemas y estructura de TI de la empresa: gestión de recursos y del equipo, infraestructura de red y seguridad con Fortinet y MikroTik, Wi-Fi empresarial, fibra óptica, telefonía Unify (equipos y gateway), Windows Server y administración de servidores, impresoras, verificación de equipos e instalación de control de acceso. Desarrollo de software y automatización de procesos: SIGMA (asistencia con relojes ZKTeco en tres localidades, aprobación en dos niveles y exportación a nómina) y Angelito, app en producción para el equipo administrativo. Documentación y mejora de procesos.",
       tags: [
+        "Fortinet",
+        "MikroTik",
+        "Windows Server",
+        "Unify",
+        "Proxmox",
         "Next.js",
         "NestJS",
-        "Prisma",
         "PostgreSQL",
-        "BullMQ",
-        "Redis",
-        "Proxmox",
         "n8n",
       ],
     },
     {
-      period: "2025 – 2026", // CONFIRMAR: inferido de la actividad de los repositorios
+      period: "Ene – Dic 2026",
+      company: "Flash Integration", // CONFIRMAR nombre exacto de la empresa
+      role: "Desarrollador · Automatización e IA",
+      place: "Clientes en EE. UU.",
+      text: "Implementación de automatizaciones para empresas de Estados Unidos: agentes de voz con Vapi, flujos con n8n, agentes con OpenClaw, visión por computadora en Python y aplicaciones en React.",
+      tags: ["Vapi", "n8n", "OpenClaw", "Python", "Computer Vision", "React"],
+    },
+    {
+      period: "Ene – Oct 2026",
       company: "CoopHispánica",
-      role: "Desarrollador Backend · Integraciones",
+      role: "Desarrollador de Software",
       place: "",
-      text: "Backend del asistente conversacional oficial de la cooperativa en WhatsApp, app y web: identificación de socios, registro progresivo, verificación OTP y estado conversacional. Middleware en NestJS entre el bot de WhatsApp y el core bancario para consultar balances, movimientos y préstamos con respuestas bilingües. Simulador de préstamos en Flutter.",
+      text: "Chatbots inteligentes desde cero: asistente de WhatsApp con bot interno y un modelo de IA alimentado con la información de la cooperativa, con roles y permisos. Registro y verificación de la empresa ante Meta para WhatsApp Business. API interna de verificación en dos pasos con código de 6 dígitos. Plataforma de pagos completa entre socios y comercios asociados mediante QR, con terminal de pago. App móvil en Flutter, APIs internas y flujos con Vapi.",
       tags: [
-        "Node.js",
-        "Express",
         "NestJS",
+        "Node.js",
         "Prisma",
         "MySQL",
         "Redis",
+        "WhatsApp Business API",
         "Botpress",
-        "ManyChat",
+        "Vapi",
         "Flutter",
       ],
     },
@@ -207,7 +216,7 @@ export const cv = {
       name: "Asistente conversacional CoopHispánica",
       kind: "Banca por chat para socios",
       status: "",
-      text: "Asistente omnicanal (WhatsApp, app y web) con login OTP contra el core bancario, consulta de cuentas, movimientos y préstamos, registro de nuevos socios y respuestas bilingües con botones de acción.",
+      text: "Asistente omnicanal (WhatsApp, app y web) con un modelo de IA entrenado con la información de la cooperativa y respeto de roles y permisos. Login con código de 6 dígitos contra el core bancario, consulta de cuentas, movimientos y préstamos, registro de nuevos socios y respuestas bilingües con botones de acción.",
       stack: [
         "NestJS",
         "Express",
@@ -218,6 +227,13 @@ export const cv = {
         "ManyChat",
         "Swagger",
       ],
+    },
+    {
+      name: "Pagos con QR CoopHispánica",
+      kind: "Plataforma de pagos entre socios y comercios",
+      status: "",
+      text: "Plataforma completa que procesa las transacciones entre los socios y los comercios asociados escaneando códigos QR, con terminal de pago para los comercios y app móvil en Flutter.",
+      stack: ["Flutter", "APIs REST", "QR", "Terminal de pago"],
     },
     {
       name: "Core SaaS (Proyecto X)",
@@ -463,6 +479,7 @@ export const cv = {
         "Dokploy",
         "Proxmox VE",
         "Linux",
+        "Windows Server",
         "Traefik",
         "Cloudflare",
         "Tailscale",
@@ -474,12 +491,26 @@ export const cv = {
       group: "Automatización e IA",
       items: [
         "n8n",
+        "Vapi",
+        "OpenClaw",
         "Botpress",
         "ManyChat",
-        "Chatbots",
+        "WhatsApp Business API",
+        "Computer Vision (Python)",
         "Ollama",
         "Whisper",
         "LLM",
+      ],
+    },
+    {
+      group: "Redes y seguridad",
+      items: [
+        "Fortinet",
+        "MikroTik",
+        "Wi-Fi empresarial",
+        "Fibra óptica",
+        "Telefonía Unify",
+        "Control de acceso",
       ],
     },
     {
